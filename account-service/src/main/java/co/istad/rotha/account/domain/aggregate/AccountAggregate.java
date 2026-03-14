@@ -8,12 +8,7 @@ import co.istad.rotha.common.domain.event.AccountCreatedEvent;
 import co.istad.rotha.account.domain.event.AccountFrozenEvent;
 import co.istad.rotha.account.domain.event.MoneyDepositedEvent;
 import co.istad.rotha.account.domain.event.MoneyWithdrawnEvent;
-import co.istad.rotha.common.domain.valueobject.BranchId;
-import co.istad.rotha.common.domain.valueobject.Money;
-import co.istad.rotha.common.domain.valueobject.AccountId;
-import co.istad.rotha.common.domain.valueobject.AccountStatus;
-import co.istad.rotha.common.domain.valueobject.AccountTypeCode;
-import co.istad.rotha.common.domain.valueobject.CustomerId;
+import co.istad.rotha.common.domain.valueobject.*;
 import lombok.extern.slf4j.Slf4j;
 import org.axonframework.commandhandling.CommandHandler;
 import org.axonframework.eventsourcing.EventSourcingHandler;
@@ -53,8 +48,8 @@ public class AccountAggregate {
                 .accountHolder(command.accountHolder())
                 .customerId(command.customerId())
                 .accountTypeCode(command.accountTypeCode())
-                // .branchId(command.branchId())          // uncomment when ready
-                // .initialBalance(command.initialBalance()) // uncomment when ready
+                 .branchId(command.branchId())
+                 .initialBalance(command.initialBalance())
                 .createdAt(command.createdAt())
                 .createdBy(command.createdBy())
                 .accountStatus(AccountStatus.ACTIVE)
@@ -67,6 +62,13 @@ public class AccountAggregate {
 
         if (status != AccountStatus.ACTIVE) {
             throw new IllegalStateException("Cannot deposit to a non-active account");
+        }
+
+        if (balance == null) {
+            balance = Money.of(
+                    java.math.BigDecimal.ZERO,
+                    command.amount().currency()
+            );
         }
 
         Money newBalance = balance.add(command.amount());
@@ -126,6 +128,7 @@ public class AccountAggregate {
                 .build());
     }
 
+    // AccountAggregate.java
     @EventSourcingHandler
     public void on(AccountCreatedEvent event) {
         this.accountId = event.accountId();
@@ -133,8 +136,10 @@ public class AccountAggregate {
         this.accountHolder = event.accountHolder();
         this.customerId = event.customerId();
         this.accountTypeCode = event.accountTypeCode();
-        // this.branchId = event.branchId();       // uncomment when ready
-        // this.balance = event.initialBalance();  // uncomment when ready
+        this.branchId = event.branchId();
+        this.balance = event.initialBalance() != null
+                ? event.initialBalance()
+                : Money.of(java.math.BigDecimal.ZERO, java.util.Currency.getInstance("USD"));
         this.status = AccountStatus.ACTIVE;
         this.createdAt = event.createdAt();
         this.createdBy = event.createdBy();

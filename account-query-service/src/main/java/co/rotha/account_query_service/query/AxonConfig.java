@@ -24,29 +24,29 @@ public class AxonConfig {
                                  Serializer serializer) {
 
         // Define the schema to match your snake_case table
-//        TokenSchema tokenSchema = TokenSchema.builder()
-//                .setTokenTable("token_entry") // Match your DB table name exactly
-//                // If your columns also use underscores, define them here:
-//                .setProcessorNameColumn("processor_name")
-//                .setTokenTypeColumn("token_type")
-//                .setTokenColumn("token")
-//                .setSegmentColumn("segment")
-//                .setOwnerColumn("owner")
-//                .setTimestampColumn("timestamp")
-//                .build();
-//
-//        return JdbcTokenStore.builder()
-//                .schema(tokenSchema)
-//                .connectionProvider(connectionProvider)
-//                .contentType(byte[].class)
-//                .serializer(serializer)
-//                .build();
-
-        return JpaTokenStore
-                .builder()
-                .serializer(serializer)
-                .entityManagerProvider(entityManagerProvider)
+        TokenSchema tokenSchema = TokenSchema.builder()
+                .setTokenTable("token_entry") // Match your DB table name exactly
+                // If your columns also use underscores, define them here:
+                .setProcessorNameColumn("processor_name")
+                .setTokenTypeColumn("token_type")
+                .setTokenColumn("token")
+                .setSegmentColumn("segment")
+                .setOwnerColumn("owner")
+                .setTimestampColumn("timestamp")
                 .build();
+
+        return JdbcTokenStore.builder()
+                .schema(tokenSchema)
+                .connectionProvider(connectionProvider)
+                .contentType(byte[].class)
+                .serializer(serializer)
+                .build();
+
+//        return JpaTokenStore
+//                .builder()
+//                .serializer(serializer)
+//                .entityManagerProvider(entityManagerProvider)
+//                .build();
 
     }
 

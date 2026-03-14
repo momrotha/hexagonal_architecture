@@ -1,10 +1,6 @@
 package co.istad.rotha.account.domain.command;
 
-import co.istad.rotha.common.domain.valueobject.BranchId;
-import co.istad.rotha.common.domain.valueobject.Money;
-import co.istad.rotha.common.domain.valueobject.AccountId;       // ✅ common
-import co.istad.rotha.common.domain.valueobject.AccountTypeCode;
-import co.istad.rotha.common.domain.valueobject.CustomerId;      // ✅ common
+import co.istad.rotha.common.domain.valueobject.*;
 import lombok.Builder;
 import org.axonframework.modelling.command.TargetAggregateIdentifier;
 

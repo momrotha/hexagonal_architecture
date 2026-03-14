@@ -1,6 +1,7 @@
 package co.rotha.account_query_service.query;
 
 
+
 import com.zaxxer.hikari.HikariConfig;
 import com.zaxxer.hikari.HikariDataSource;
 import org.springframework.boot.jdbc.DataSourceBuilder;
@@ -14,13 +15,17 @@ public class DataSourceConfig {
 
     @Bean
     public DataSource pgDataSource(DataSourceProperties props) {
-        return DataSourceBuilder.create()
+        DataSource dataSource = DataSourceBuilder.create()
                 .driverClassName(props.getDriverClassName())
                 .url(props.getUrl())
                 .username(props.getUsername())
                 .password(props.getPassword())
                 .build();
+        HikariConfig config = new HikariConfig();
+        config.setDataSource(dataSource);
+        return new HikariDataSource(config);
     }
 
 }
+
 
