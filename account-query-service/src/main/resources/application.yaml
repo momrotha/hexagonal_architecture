@@ -1,0 +1,65 @@
+server:
+  port: 20265
+spring:
+  application:
+    name: account-query-service
+
+  config:
+    import: optional:configserver:http://localhost:9090
+
+
+
+  r2dbc:
+    url: r2dbc:postgresql://localhost:16851/db_account_query
+    username: itpusr
+    password: itp@168
+
+  liquibase:
+    enabled: true
+    url: jdbc:postgresql://localhost:16851/db_account_query
+    user: itpusr
+    password: itp@168
+    driver-class-name: org.postgresql.Driver
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+
+  jpa:
+    hibernate:
+      ddl-auto: none
+  datasource:
+    url: jdbc:postgresql://localhost:16851/db_account_query
+    username: itpusr
+    password: itp@168
+    driver-class-name: org.postgresql.Driver
+#  datasource:
+#    username: itpusr
+#    password: itp@168
+#    driver-class-name: org.postgresql.Driver
+
+#    show-sql: false
+#    properties:
+#      hibernate:
+#        format_sql: true
+#        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+eureka:
+  instance:
+    instance-id: ${spring.application.name}
+    prefer-ip-address: true
+
+axon:
+  axonserver:
+    enabled: false
+  kafka:
+    bootstrap-servers: localhost:29092,localhost:29094,localhost:29096
+    default-topic: Axon.AccountCQRS.Events
+    client-id: kafka-axon-account
+    message-converter-mode: default # alternative is cloud_event <https://cloudevents.io/>
+    properties:
+      security.protocol: PLAINTEXT # PLAINTEXT for no security purpose
+    consumer:
+      group-id: account-query-group
+      event-processor-mode: pooled_streaming
+  serializer:
+    general: jackson
+    events: jackson
+    messages: jackson
